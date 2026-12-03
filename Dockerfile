@@ -4,16 +4,16 @@ RUN apk add --no-cache ca-certificates
 
 RUN set -eux; \
 # https://github.com/distribution/distribution/releases
-	version='3.1.2'; \
+	version='3.1.3'; \
 	apkArch="$(apk --print-arch)"; \
 	case "$apkArch" in \
-		x86_64)  arch='amd64';   sha256='40df2224d410f72ae425c3371873b078bbdbda3b8b612be9571f0e6751f3acc8' ;; \
-		aarch64) arch='arm64';   sha256='09d26f88d2c0f161bd1b8bfc6c123571cc3d291dcca8af5477b3cacc4ec95e73' ;; \
-		armhf)   arch='armv6';   sha256='4a2e24eb4862e89efa7fc37a2ee2428d07783b70f7a810b1c51495c97c338b4c' ;; \
-		armv7)   arch='armv7';   sha256='5227ce1aae578c9df6b6e736d44d6b5bcb244d942bdaf0c8bdfe800c08a0067d' ;; \
-		ppc64le) arch='ppc64le'; sha256='3bee3e9fac37fb182a56f1dba0fc9fa059e598b1ec31049a69c48ed610ff14ca' ;; \
-		s390x)   arch='s390x';   sha256='907d384ac0b181a84f61aacfc32ed26f6af0e9a7d7877a708a29945f959c81de' ;; \
-		riscv64) arch='riscv64'; sha256='9bd0f9e3e29ac2429a59729adb866faa0137fca1194a7e0c5eb409dea567cca7' ;; \
+		x86_64)  arch='amd64';   sha256='f5aab6783c3cadcb8b9631a21455d7fd5c51cc19beccdac810231c39cc6c12be' ;; \
+		aarch64) arch='arm64';   sha256='4dedb612b0efc4f73aad69fe767fd9c912a91e7f40c0dd92e71ecc2c11963f32' ;; \
+		armhf)   arch='armv6';   sha256='64105cb543ac376b37877805fcd7c37eaeba16f135bdefa0195441d2a56a80fc' ;; \
+		armv7)   arch='armv7';   sha256='6bdd266783e4f00d0002d605ad6f3f82f3db337ff7bc3008ccb701e9ec964c1a' ;; \
+		ppc64le) arch='ppc64le'; sha256='24796bf0f01abe74998a812ea794dcb703bf6ac27de4fdee00a5906ddb93924c' ;; \
+		s390x)   arch='s390x';   sha256='4c6a0abbadb9445e935a35e3b129ba5c500f228eafe62d2dc881d1d64656efc5' ;; \
+		riscv64) arch='riscv64'; sha256='38619c12b1f15c9d52318a76b430521b802e142f250e8152d92a59a0a95f0ade' ;; \
 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; \
 	esac; \
 	wget -O registry.tar.gz "https://github.com/distribution/distribution/releases/download/v${version}/registry_${version}_linux_${arch}.tar.gz"; \

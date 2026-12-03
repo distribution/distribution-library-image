@@ -1,0 +1,30 @@
+name: Image smoke test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Verify registry version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build the registry image
+        run: docker build --tag distribution-library-image:ci .
+
+      - name: Check the registry version
+        run: |
+          expected=$(awk -F"'" '/^[[:space:]]*version=/ {print $2}' Dockerfile)
+          if [ -z "$expected" ]; then
+            echo "Could not read the registry version from the Dockerfile" >&2
+            exit 1
+          fi
+          output=$(docker run --rm distribution-library-image:ci --version)
+          echo "$output"
+          if [ "${output##* }" != "$expected" ]; then
+            echo "Expected registry version $expected" >&2
+            exit 1
+          fi
